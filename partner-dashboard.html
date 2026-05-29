@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Partner Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/><link rel="stylesheet" href="css/dashboard.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>body{padding-top:var(--navbar-h);}.trust-ring{width:120px;height:120px;position:relative;margin:0 auto;}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page="partner"></div>
+<div id="emergency-modal-placeholder"></div>
+
+<div class="dashboard-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" style="background:linear-gradient(135deg,var(--partner),#7c3aed);">R</div>
+        <div><div class="sidebar-user-name">Rahul Kumar</div><div class="sidebar-user-role" style="color:var(--partner);">Partner</div></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Partner</div>
+      <a href="partner-dashboard.html" class="sidebar-link active"><span class="icon">📊</span> Dashboard</a>
+      <a href="#" class="sidebar-link"><span class="icon">🔌</span> My Chargers</a>
+      <a href="#" class="sidebar-link"><span class="icon">📅</span> Booking Requests</a>
+      <a href="#" class="sidebar-link"><span class="icon">💰</span> Earnings</a>
+      <a href="#" class="sidebar-link"><span class="icon">📈</span> Analytics</a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="wallet.html" class="sidebar-link"><span class="icon">💳</span> Payouts</a>
+      <a href="help.html" class="sidebar-link"><span class="icon">❓</span> Support</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-sm btn-full" onclick="VoltXDB.Auth.logout();location.href='login.html'">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title">Partner Dashboard 🤝</h1>
+        <p class="dashboard-subtitle">Manage your chargers, track earnings, and monitor performance</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <button class="btn btn-primary btn-sm">+ Add Charger</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" style="margin-bottom:24px;">
+      <div class="card kpi-card" style="--kpi-color:var(--partner);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--partner-glow);">💰</div><span class="kpi-trend up">↑ 18%</span></div><div class="kpi-value" style="color:var(--partner);" data-counter data-prefix="₹" data-target="18240">0</div><div class="kpi-label">This Month Earnings</div></div>
+      <div class="card kpi-card" style="--kpi-color:var(--accent);"><div class="kpi-header"><div class="kpi-icon">⚡</div><span class="kpi-trend up">↑ 12%</span></div><div class="kpi-value text-accent" data-counter data-target="284">0</div><div class="kpi-label">Total Sessions</div></div>
+      <div class="card kpi-card" style="--kpi-color:var(--info);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--info-glow);">🔌</div></div><div class="kpi-value" style="color:var(--info);" data-counter data-target="2">0</div><div class="kpi-label">Active Chargers</div></div>
+      <div class="card kpi-card" style="--kpi-color:var(--warning);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--warning-glow);">⭐</div></div><div class="kpi-value" style="color:var(--warning);">4.8</div><div class="kpi-label">Trust Score</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <!-- Earnings Chart -->
+      <div class="card chart-card">
+        <div class="chart-header"><div><div class="chart-title">Monthly Earnings</div><div class="chart-subtitle">Last 6 months (₹)</div></div></div>
+        <div style="height:200px;"><canvas id="earnings-chart"></canvas></div>
+      </div>
+
+      <!-- Trust Score -->
+      <div class="card card-body" style="text-align:center;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:20px;">🏆 Partner Trust Score</div>
+        <div class="trust-ring">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="8"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#tgrad)" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="314" stroke-dashoffset="47" transform="rotate(-90 60 60)"/>
+            <defs><linearGradient id="tgrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#00ff9f"/><stop offset="100%" style="stop-color:#a855f7"/></linearGradient></defs>
+          </svg>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+            <div style="font-size:1.75rem;font-weight:800;color:var(--accent);">4.8</div>
+            <div style="font-size:11px;color:var(--text-muted);">/5.0</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;text-align:left;">
+          ${[['User Ratings','4.8/5','95%'],['Session Success','98.2%','98%'],['Device Uptime','99.1%','99%'],['Complaints','0 open','100%']].map(([label,val,pct])=>`
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+              <span style="flex:1;color:var(--text-secondary);">${label}</span>
+              <span style="font-weight:600;color:var(--accent);">${val}</span>
+              <div style="width:60px;height:4px;background:var(--border);border-radius:2px;"><div style="width:${pct};height:100%;background:var(--accent);border-radius:2px;"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- My Chargers -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:16px;font-weight:700;">🔌 My Chargers</div>
+        <button class="btn btn-primary btn-sm">+ Add Charger</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Charger ID</th><th>Location</th><th>Type</th><th>Price</th><th>Status</th><th>Sessions Today</th><th>Revenue Today</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${[
+              {id:'VX-P01',loc:'MG Road, BLR',type:'CCS2 50kW',price:'₹16/kWh',status:'available',sessions:8,revenue:2240},
+              {id:'VX-P02',loc:'Koramangala, BLR',type:'Type2 22kW',price:'₹12/kWh',status:'charging',sessions:5,revenue:1080},
+            ].map(c=>`
+              <tr>
+                <td><code style="font-family:var(--font-mono);font-size:12px;color:var(--partner);">${c.id}</code></td>
+                <td>${c.loc}</td>
+                <td><span class="badge badge-blue">${c.type}</span></td>
+                <td style="color:var(--accent);font-weight:600;">${c.price}</td>
+                <td><span class="badge ${c.status==='available'?'badge-green':'badge-yellow'}">${c.status}</span></td>
+                <td>${c.sessions}</td>
+                <td style="color:var(--accent);font-weight:600;">₹${c.revenue}</td>
+                <td>
+                  <div style="display:flex;gap:4px;">
+                    <button class="btn btn-ghost btn-sm" onclick="editCharger('${c.id}')">Edit</button>
+                    <button class="btn btn-ghost btn-sm" onclick="toggleCharger('${c.id}')">Toggle</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Booking Requests -->
+    <div class="card">
+      <div class="card-header"><div style="font-size:16px;font-weight:700;">📅 Recent Booking Requests</div></div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Booking ID</th><th>User</th><th>Charger</th><th>Date & Time</th><th>Duration</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            ${[
+              {id:'BK-P01',user:'Arjun S.',charger:'VX-P01',dt:'Today 14:00',dur:'60 min',amt:'₹180',status:'confirmed'},
+              {id:'BK-P02',user:'Priya M.',charger:'VX-P02',dt:'Today 16:30',dur:'30 min',amt:'₹90',status:'upcoming'},
+              {id:'BK-P03',user:'Rahul K.',charger:'VX-P01',dt:'Yesterday 11:00',dur:'90 min',amt:'₹270',status:'completed'},
+            ].map(b=>`
+              <tr>
+                <td><code style="font-family:var(--font-mono);font-size:12px;color:var(--accent);">${b.id}</code></td>
+                <td>${b.user}</td>
+                <td><span class="badge badge-purple">${b.charger}</span></td>
+                <td>${b.dt}</td>
+                <td>${b.dur}</td>
+                <td style="color:var(--accent);font-weight:600;">${b.amt}</td>
+                <td><span class="badge ${b.status==='completed'?'badge-green':b.status==='confirmed'?'badge-blue':'badge-yellow'}">${b.status}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+<script>
+function editCharger(id){alert(`Edit charger ${id} — pricing, availability, and hours`);}
+function toggleCharger(id){alert(`Charger ${id} status toggled`);}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof Chart==='undefined')return;
+  new Chart(document.getElementById('earnings-chart'),{
+    type:'bar',
+    data:{labels:['Dec','Jan','Feb','Mar','Apr','May'],datasets:[{data:[12400,14200,13800,15600,16900,18240],backgroundColor:'rgba(168,85,247,0.2)',borderColor:'#a855f7',borderWidth:2,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7280',font:{size:11}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7280',font:{size:11}}}}},
+  });
+});
+</script>
+</body>
+</html>

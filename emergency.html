@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltX — Emergency Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <style>
+    body { padding-top: var(--navbar-h); }
+    .em-page { padding: 40px 0; min-height: calc(100vh - var(--navbar-h)); }
+    .em-header-bar {
+      background: rgba(255,59,59,0.08);
+      border: 1px solid rgba(255,59,59,0.2);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 28px;
+      animation: emergencyPulse 2s ease-in-out infinite;
+    }
+    .em-status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .em-stat { padding: 20px; text-align: center; }
+    .em-stat-value { font-size: 2rem; font-weight: 800; margin-bottom: 4px; }
+    .em-log-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .em-log-icon {
+      width: 40px; height: 40px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    #em-map { height: 400px; border-radius: var(--radius-lg); border: 1px solid rgba(255,59,59,0.3); }
+    .sos-btn {
+      background: var(--emergency); color: white;
+      border: none; border-radius: var(--radius-lg);
+      padding: 20px 32px; font-size: 18px; font-weight: 800;
+      cursor: pointer; width: 100%;
+      box-shadow: 0 0 30px var(--emergency-glow);
+      animation: emergencyPulse 1.5s ease-in-out infinite;
+      transition: all var(--transition);
+    }
+    .sos-btn:hover { transform: scale(1.02); box-shadow: 0 0 50px var(--emergency-glow); }
+    @media (max-width: 768px) { .em-status-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div id="navbar-placeholder" data-page=""></div>
+  <div id="emergency-modal-placeholder"></div>
+
+  <div class="em-page">
+    <div class="container">
+      <!-- Emergency Header -->
+      <div class="em-header-bar">
+        <span style="font-size:32px;animation:blink 0.8s infinite;">🚨</span>
+        <div style="flex:1;">
+          <h1 style="font-size:20px;font-weight:800;color:var(--emergency);">Emergency Monitoring System</h1>
+          <p style="font-size:13px;color:var(--text-muted);">Real-time SOS tracking · Relay control · Safety analytics · Station VX-104 ACTIVE ALERT</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="status-dot emergency"></span>
+          <span style="font-size:13px;color:var(--emergency);font-weight:600;">1 Active Emergency</span>
+        </div>
+      </div>
+
+      <!-- Status Grid -->
+      <div class="em-status-grid">
+        <div class="card em-stat" style="border-color:rgba(255,59,59,0.3);">
+          <div class="em-stat-value" style="color:var(--emergency);">1</div>
+          <div style="font-size:13px;color:var(--text-muted);">Active Emergencies</div>
+        </div>
+        <div class="card em-stat">
+          <div class="em-stat-value" style="color:var(--warning);">3</div>
+          <div style="font-size:13px;color:var(--text-muted);">Alerts Today</div>
+        </div>
+        <div class="card em-stat">
+          <div class="em-stat-value" style="color:var(--accent);">547</div>
+          <div style="font-size:13px;color:var(--text-muted);">Safe Stations</div>
+        </div>
+        <div class="card em-stat">
+          <div class="em-stat-value" style="color:var(--info);">2.4s</div>
+          <div style="font-size:13px;color:var(--text-muted);">Avg Response Time</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <!-- Emergency Map -->
+        <div class="card">
+          <div class="card-header" style="border-color:rgba(255,59,59,0.2);">
+            <div style="font-size:16px;font-weight:700;color:var(--emergency);">🗺️ Live Emergency Map</div>
+          </div>
+          <div class="card-body" style="padding:16px;">
+            <div id="em-map"></div>
+          </div>
+        </div>
+
+        <!-- SOS Panel -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Active Emergency -->
+          <div class="card emergency-panel">
+            <div class="emergency-header">
+              <span class="emergency-icon">🚨</span>
+              <div>
+                <div class="emergency-title">ACTIVE: Station VX-104</div>
+                <div style="font-size:12px;color:var(--text-muted);">HSR Layout · SOS Triggered 14:32:07</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;font-size:13px;">
+                <div><span style="color:var(--text-muted);">Relay:</span> <strong style="color:var(--emergency);">OFF ✓</strong></div>
+                <div><span style="color:var(--text-muted);">Charging:</span> <strong style="color:var(--emergency);">STOPPED</strong></div>
+                <div><span style="color:var(--text-muted);">Trigger:</span> <strong>SOS Button</strong></div>
+                <div><span style="color:var(--text-muted);">Users Notified:</span> <strong style="color:var(--accent);">3</strong></div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm" style="flex:1;background:rgba(0,255,159,0.1);color:var(--accent);border:1px solid var(--border-accent);" onclick="resolveEmergency()">
+                  ✅ Mark Resolved
+                </button>
+                <button class="btn btn-sm btn-ghost" style="flex:1;">📞 Contact Team</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOS Test Button -->
+          <div class="card card-body" style="text-align:center;">
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Test Emergency System</div>
+            <button class="sos-btn" id="sos-trigger" onclick="triggerSOS()">
+              🆘 TRIGGER SOS TEST
+            </button>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:12px;">
+              Triggers relay cutoff · Sends notifications · Logs emergency
+            </div>
+          </div>
+
+          <!-- Safety Checklist -->
+          <div class="card card-body">
+            <div style="font-size:14px;font-weight:700;margin-bottom:12px;">🛡️ Safety Requirements</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+              ${[
+                ['✅','Proper earthing verified'],
+                ['✅','Circuit breaker installed'],
+                ['✅','Fire protection active'],
+                ['✅','SOS button functional'],
+                ['✅','Relay cutoff tested'],
+                ['⚠️','Fire extinguisher check due'],
+              ].map(([icon, text]) => `
+                <div style="display:flex;align-items:center;gap:8px;color:${icon==='⚠️'?'var(--warning)':'var(--text-secondary)'};">
+                  <span>${icon}</span> ${text}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Logs -->
+      <div class="card">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:16px;font-weight:700;">📋 Emergency Log History</div>
+          <button class="btn btn-ghost btn-sm">Export CSV</button>
+        </div>
+        <div class="card-body" style="padding-top:8px;" id="em-logs">
+          ${[
+            { icon:'🚨', color:'rgba(255,59,59,0.12)', station:'VX-104', reason:'SOS Button Pressed', time:'Today 14:32', status:'active', action:'Relay OFF · 3 users notified' },
+            { icon:'⚡', color:'rgba(255,184,0,0.12)', station:'VX-102', reason:'Overcurrent Detected (32A)', time:'Today 09:15', status:'resolved', action:'Auto relay trip · Resolved in 4 min' },
+            { icon:'🌡️', color:'rgba(255,59,59,0.12)', station:'VX-201', reason:'Temperature Exceeded 75°C', time:'Yesterday 16:48', status:'resolved', action:'Cooling activated · Resolved in 12 min' },
+          ].map(log => `
+            <div class="em-log-item">
+              <div class="em-log-icon" style="background:${log.color};">${log.icon}</div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;">${log.station} — ${log.reason}</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${log.action}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;color:var(--text-muted);">${log.time}</div>
+                <span class="badge ${log.status==='active'?'badge-red':'badge-green'}" style="margin-top:4px;">${log.status}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/firebase-mock.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/iot-monitor.js"></script>
+  <script src="js/components.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => initVoltXMap('em-map', VoltXDB.stations), 300);
+    });
+
+    function triggerSOS() {
+      window._emergency?.trigger('VX-TEST', 'Manual SOS Test');
+      const btn = document.getElementById('sos-trigger');
+      btn.textContent = '🚨 SOS TRIGGERED — RELAY OFF';
+      btn.style.background = '#cc0000';
+      setTimeout(() => {
+        btn.textContent = '🆘 TRIGGER SOS TEST';
+        btn.style.background = '';
+      }, 5000);
+    }
+
+    function resolveEmergency() {
+      alert('✅ Emergency marked as resolved. Station VX-104 cleared for inspection.');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — About Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/>
+<style>
+body{padding-top:var(--navbar-h);}
+.about-hero{padding:80px 0;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,255,159,0.08) 0%,transparent 60%);}
+.team-card{padding:28px;text-align:center;}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#00b4ff);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#0a0f1c;margin:0 auto 16px;border:3px solid var(--border-accent);box-shadow:0 0 20px var(--accent-glow);}
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),transparent);}
+.timeline-item{position:relative;padding-bottom:32px;}
+.timeline-dot{position:absolute;left:-28px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent-glow);}
+.value-card{padding:28px;text-align:center;}
+.value-icon{font-size:40px;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page="about"></div>
+
+<!-- Hero -->
+<section class="about-hero">
+  <div class="container">
+    <div class="hero-eyebrow" style="display:inline-flex;margin-bottom:20px;"><span class="dot"></span>About VoltX</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:16px;">Built by <span class="gradient-text">Team Tech-Ardpi32</span></h1>
+    <p style="font-size:1.1rem;color:var(--text-secondary);max-width:600px;margin:0 auto 40px;">We're building the future of smart EV charging — an IoT-powered ecosystem that makes charging intelligent, safe, and accessible for everyone.</p>
+    <div style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;">
+      ${[['2024','Founded'],['89K+','Users'],['547','Stations'],['₹4.28Cr','Revenue']].map(([v,l])=>`<div style="text-align:center;"><div style="font-size:2rem;font-weight:800;color:var(--accent);">${v}</div><div style="font-size:12px;color:var(--text-muted);">${l}</div></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- Mission -->
+<section class="section" style="background:var(--bg-secondary);">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:64px;">
+      <div class="reveal-left">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:12px;">Our Mission</div>
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:16px;">Charging The Future <span class="gradient-text">Intelligently</span></h2>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">VoltX was born from a simple idea: EV charging should be as smart as the vehicles themselves. We combine ESP32-powered IoT hardware with cloud intelligence to create a charging ecosystem that's real-time, safe, and profitable for everyone.</p>
+        <p style="color:var(--text-secondary);line-height:1.8;">From atomic slot booking to SOS emergency systems, every feature is engineered to solve real problems faced by EV drivers, station operators, and private charger owners.</p>
+      </div>
+      <div class="reveal-right">
+        <div class="card card-body" style="background:linear-gradient(135deg,rgba(0,255,159,0.08),rgba(0,180,255,0.05));border-color:var(--border-accent);">
+          <div style="font-size:48px;text-align:center;margin-bottom:20px;">⚡</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            ${['IoT-first architecture with ESP32 nodes','Real-time Firebase synchronization','Atomic booking with race condition prevention','SOS emergency relay cutoff system','AI-powered smart recommendations','Decentralized partner charger network'].map(f=>`<div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-secondary);"><span style="color:var(--accent);">✓</span>${f}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">The Team</div>
+      <h2 class="section-title">Meet <span class="gradient-text">Team Tech-Ardpi32</span></h2>
+      <p class="section-subtitle">A passionate team of engineers building the future of EV infrastructure.</p>
+    </div>
+    <div class="grid-4" data-stagger="100">
+      ${[
+        ['A','Arjun','Lead Developer','ESP32 & IoT Architecture'],
+        ['R','Rahul','Backend Engineer','Firebase & Cloud Systems'],
+        ['D','Divya','Frontend Developer','UI/UX & React'],
+        ['P','Priya','Hardware Engineer','Circuit Design & Safety'],
+        ['I','Ishaan','AI/ML Engineer','Smart Recommendations'],
+        ['3','Tanvi','DevOps','Cloud & Deployment'],
+        ['2','Karan','Security','Auth & Data Privacy'],
+        ['T','Sneha','Product','Strategy & Design'],
+      ].map(([init,name,role,spec])=>`
+        <div class="card team-card hover-lift reveal">
+          <div class="team-avatar">${init}</div>
+          <div style="font-size:16px;font-weight:700;">${name}</div>
+          <div style="font-size:13px;color:var(--accent);margin-top:2px;">${role}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">${spec}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="section" style="background:var(--bg-secondary);">
+  <div class="container-sm">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Journey</div>
+      <h2 class="section-title">Our <span class="gradient-text">Roadmap</span></h2>
+    </div>
+    <div class="timeline reveal">
+      ${[
+        ['Q1 2024','Concept & Research','Identified EV charging pain points. Designed IoT architecture with ESP32.'],
+        ['Q2 2024','Hardware Prototype','Built first ESP32 charging node with ACS712, ZMPT101B, and RFID module.'],
+        ['Q3 2024','Platform Alpha','Launched booking system, Firebase integration, and basic dashboard.'],
+        ['Q4 2024','Beta Launch','500 beta users. Added SOS emergency system and partner network.'],
+        ['Q1 2025','Public Launch','89,000+ users. 547 stations. ₹4.28Cr revenue. AI recommendations live.'],
+        ['Q3 2025','Scale Up','Target: 2,000 stations, 500K users, pan-India expansion.'],
+      ].map(([date,title,desc])=>`
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:4px;">${date}</div>
+          <div style="font-size:16px;font-weight:700;margin-bottom:6px;">${title}</div>
+          <div style="font-size:14px;color:var(--text-secondary);">${desc}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal"><div class="section-eyebrow">Values</div><h2 class="section-title">What We <span class="gradient-text">Stand For</span></h2></div>
+    <div class="grid-3" data-stagger="100">
+      ${[['🛡️','Safety First','Every feature is designed with safety as the top priority. SOS systems, relay cutoffs, and hardware verification protect users.'],['⚡','Real-time Everything','From IoT sensor data to booking availability — everything is live, accurate, and instant.'],['🤝','Community Driven','Our partner network empowers individuals to earn from their chargers while expanding EV infrastructure.'],['🔒','Privacy & Security','Firebase Auth, HTTPS, RFID authentication, and GDPR compliance protect every user.'],['🤖','AI-Powered','Smart recommendations, demand prediction, and route optimization make charging effortless.'],['🌱','Sustainable','Every kWh tracked, every session optimized. We\'re committed to a greener future.']].map(([icon,title,desc])=>`
+        <div class="card value-card hover-lift reveal">
+          <div class="value-icon">${icon}</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">${title}</h3>
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;">${desc}</p>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Notifications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/><link rel="stylesheet" href="css/dashboard.css"/>
+<style>body{padding-top:var(--navbar-h);}.notif-page{padding:40px 0;max-width:800px;margin:0 auto;}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page=""></div>
+<div class="notif-page container">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;" class="reveal">
+    <div>
+      <h1 style="font-size:1.75rem;font-weight:800;">🔔 Notifications</h1>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">3 unread notifications</p>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearAll()">Clear all</button>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div style="display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:0;">
+    ${['All','Charging','Bookings','Emergency','Payments'].map((t,i)=>`<button class="btn btn-ghost btn-sm ${i===0?'active':''}" style="${i===0?'border-bottom:2px solid var(--accent);border-radius:0;color:var(--accent);':''}" onclick="filterNotifs('${t}')">${t}</button>`).join('')}
+  </div>
+
+  <div id="notif-list" class="card">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Notification Settings -->
+  <div class="card card-body" style="margin-top:20px;">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">⚙️ Notification Preferences</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      ${[
+        ['Charging session updates','Push + Email','checked'],
+        ['Booking reminders (15 min before)','Push + SMS','checked'],
+        ['Emergency alerts','Push + SMS + Email','checked'],
+        ['Queue position updates','Push','checked'],
+        ['Payment confirmations','Email','checked'],
+        ['Promotional offers','Email',''],
+        ['Weekly usage report','Email',''],
+      ].map(([label,channels,checked])=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:14px;font-weight:500;">${label}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${channels}</div>
+          </div>
+          <label style="position:relative;width:44px;height:24px;cursor:pointer;">
+            <input type="checkbox" ${checked} style="opacity:0;width:0;height:0;" onchange="this.parentElement.querySelector('span').style.background=this.checked?'var(--accent)':'var(--border)'"/>
+            <span style="position:absolute;inset:0;border-radius:12px;background:${checked?'var(--accent)':'var(--border)'};transition:0.3s;"></span>
+            <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;transition:0.3s;${checked?'transform:translateX(20px);':''}"></span>
+          </label>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+<script>
+const allNotifs = [
+  ...VoltXDB.notifications,
+  {id:6,type:'info',icon:'⏳',title:'Queue Update',text:'You are now #1 in queue at VoltX Hub. Slot available in ~2 minutes.',time:'3 hr ago',unread:false},
+  {id:7,type:'success',icon:'⚡',title:'Session Started',text:'Charging started at VX-101. Connector: CCS2 · 150kW DC Fast.',time:'5 hr ago',unread:false},
+  {id:8,type:'warning',icon:'🔋',title:'Low Battery Alert',text:'Your Tata Nexon EV battery is at 15%. Nearest station: VX-101 (0.8km).',time:'Yesterday',unread:false},
+];
+
+function renderNotifs(list){
+  const container=document.getElementById('notif-list');
+  container.innerHTML=list.map(n=>`
+    <div class="notif-item ${n.unread?'unread':''}" style="padding:16px 20px;border-bottom:1px solid var(--border);">
+      <div class="notif-icon" style="background:${n.type==='emergency'?'rgba(255,59,59,0.12)':n.type==='success'?'var(--accent-glow)':n.type==='warning'?'rgba(255,184,0,0.12)':'var(--bg-glass)'};">${n.icon}</div>
+      <div class="notif-content">
+        <div class="notif-title">${n.title} ${n.unread?'<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;"></span>':''}</div>
+        <div class="notif-text">${n.text}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+      <button onclick="this.closest('.notif-item').remove()" style="background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;padding:4px;">×</button>
+    </div>
+  `).join('') || '<div style="padding:40px;text-align:center;color:var(--text-muted);">No notifications</div>';
+}
+
+function filterNotifs(type){
+  document.querySelectorAll('.notif-page .btn').forEach(b=>{b.style.borderBottom='';b.style.color='';});
+  event.target.style.borderBottom='2px solid var(--accent)';event.target.style.color='var(--accent)';
+  if(type==='All') renderNotifs(allNotifs);
+  else if(type==='Emergency') renderNotifs(allNotifs.filter(n=>n.type==='emergency'));
+  else if(type==='Charging') renderNotifs(allNotifs.filter(n=>n.icon==='⚡'||n.icon==='🔋'));
+  else if(type==='Payments') renderNotifs(allNotifs.filter(n=>n.icon==='💰'));
+  else renderNotifs(allNotifs);
+}
+function markAllRead(){document.querySelectorAll('.notif-item.unread').forEach(el=>el.classList.remove('unread'));}
+function clearAll(){document.getElementById('notif-list').innerHTML='<div style="padding:40px;text-align:center;color:var(--text-muted);">No notifications</div>';}
+
+document.addEventListener('DOMContentLoaded',()=>renderNotifs(allNotifs));
+</script>
+</body>
+</html>
