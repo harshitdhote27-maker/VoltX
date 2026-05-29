@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/><link rel="stylesheet" href="css/dashboard.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>body{padding-top:var(--navbar-h);}.admin-badge{background:rgba(255,59,59,0.12);color:var(--emergency);border:1px solid rgba(255,59,59,0.25);padding:3px 10px;border-radius:var(--radius-full);font-size:11px;font-weight:700;}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page=""></div>
+<div id="emergency-modal-placeholder"></div>
+
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" style="background:linear-gradient(135deg,var(--emergency),#ff8800);">A</div>
+        <div><div class="sidebar-user-name">Admin Panel</div><div class="sidebar-user-role" style="color:var(--emergency);">Super Admin</div></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
+      <a href="admin.html" class="sidebar-link active"><span class="icon">📊</span> Dashboard</a>
+      <a href="analytics.html" class="sidebar-link"><span class="icon">📈</span> Analytics</a>
+      <div class="sidebar-section-label">Management</div>
+      <a href="#" class="sidebar-link"><span class="icon">🏢</span> Stations <span class="badge-count">547</span></a>
+      <a href="#" class="sidebar-link"><span class="icon">👥</span> Users <span class="badge-count">89K</span></a>
+      <a href="#" class="sidebar-link"><span class="icon">🤝</span> Partners <span class="badge-count">2.4K</span></a>
+      <a href="#" class="sidebar-link"><span class="icon">📅</span> Bookings</a>
+      <div class="sidebar-section-label">Safety</div>
+      <a href="emergency.html" class="sidebar-link"><span class="icon">🚨</span> Emergency <span class="badge-count" style="background:var(--emergency);">1</span></a>
+      <a href="#" class="sidebar-link"><span class="icon">🛡️</span> Security Logs</a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="#" class="sidebar-link"><span class="icon">💰</span> Revenue</a>
+      <a href="#" class="sidebar-link"><span class="icon">💳</span> Payouts</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-sm btn-full" onclick="VoltXDB.Auth.logout();location.href='login.html'">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <h1 class="dashboard-title">Admin Dashboard</h1>
+          <span class="admin-badge">ADMIN</span>
+        </div>
+        <p class="dashboard-subtitle">Platform overview · Real-time monitoring · Full control</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <a href="emergency.html" class="btn btn-emergency btn-sm">🚨 Emergency (1)</a>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" style="margin-bottom:24px;">
+      <div class="card kpi-card" style="--kpi-color:var(--accent);"><div class="kpi-header"><div class="kpi-icon">🏢</div><span class="kpi-trend up">↑ 8%</span></div><div class="kpi-value text-accent" data-counter data-target="547">0</div><div class="kpi-label">Total Stations</div></div>
+      <div class="card kpi-card" style="--kpi-color:var(--info);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--info-glow);">👥</div><span class="kpi-trend up">↑ 31%</span></div><div class="kpi-value" style="color:var(--info);" data-counter data-target="89420">0</div><div class="kpi-label">Total Users</div></div>
+      <div class="card kpi-card" style="--kpi-color:var(--warning);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--warning-glow);">💰</div><span class="kpi-trend up">↑ 22%</span></div><div class="kpi-value" style="color:var(--warning);" data-counter data-prefix="₹" data-target="4280000">0</div><div class="kpi-label">Monthly Revenue</div></div>
+      <div class="card kpi-card" style="--kpi-color:var(--emergency);"><div class="kpi-header"><div class="kpi-icon" style="background:rgba(255,59,59,0.12);">🚨</div><span class="kpi-trend down">↓ 2</span></div><div class="kpi-value" style="color:var(--emergency);" data-counter data-target="1">0</div><div class="kpi-label">Active Emergencies</div></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card chart-card"><div class="chart-header"><div><div class="chart-title">Platform Revenue</div><div class="chart-subtitle">Monthly (₹)</div></div></div><div style="height:200px;"><canvas id="admin-revenue"></canvas></div></div>
+      <div class="card chart-card"><div class="chart-header"><div><div class="chart-title">User Growth</div><div class="chart-subtitle">Registrations/month</div></div></div><div style="height:200px;"><canvas id="admin-users"></canvas></div></div>
+    </div>
+
+    <!-- Partner Requests -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:16px;font-weight:700;">🤝 Pending Partner Requests</div>
+        <span class="badge badge-yellow">12 pending</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Location</th><th>Charger Type</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${[
+              ['Rahul Kumar','Koramangala, BLR','DC Fast 50kW','2 days ago','pending'],
+              ['Sneha Patel','Indiranagar, BLR','Type2 22kW','3 days ago','pending'],
+              ['Amit Singh','Whitefield, BLR','CCS2 150kW','5 days ago','review'],
+            ].map(([name,loc,type,date,status])=>`
+              <tr>
+                <td><strong>${name}</strong></td>
+                <td>${loc}</td>
+                <td><span class="badge badge-blue">${type}</span></td>
+                <td style="color:var(--text-muted);">${date}</td>
+                <td><span class="badge ${status==='pending'?'badge-yellow':'badge-blue'}">${status}</span></td>
+                <td>
+                  <div style="display:flex;gap:4px;">
+                    <button class="btn btn-sm" style="background:rgba(0,255,159,0.1);color:var(--accent);border:1px solid var(--border-accent);" onclick="approvePartner('${name}')">✅ Approve</button>
+                    <button class="btn btn-sm" style="background:rgba(255,59,59,0.1);color:var(--emergency);border:1px solid rgba(255,59,59,0.2);" onclick="rejectPartner('${name}')">❌ Reject</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Stations -->
+    <div class="card">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:16px;font-weight:700;">🏢 Station Management</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm">Export</button>
+          <button class="btn btn-primary btn-sm">+ Add Station</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead><tr><th>Station ID</th><th>Name</th><th>Status</th><th>Slots</th><th>Revenue</th><th>Uptime</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${VoltXDB?.stations?.map(s=>`
+              <tr>
+                <td><code style="font-family:var(--font-mono);font-size:12px;color:var(--accent);">${s.id}</code></td>
+                <td><strong>${s.name}</strong></td>
+                <td><span class="badge ${s.status==='available'?'badge-green':s.status==='emergency'?'badge-red':s.status==='partner'?'badge-purple':'badge-yellow'}">${s.status}</span></td>
+                <td>${s.available}/${s.slots}</td>
+                <td style="color:var(--accent);font-weight:600;">₹${(Math.random()*50000+10000).toFixed(0)}</td>
+                <td>${Math.floor(Math.random()*15+85)}%</td>
+                <td>
+                  <div style="display:flex;gap:4px;">
+                    <button class="btn btn-ghost btn-sm">Edit</button>
+                    ${s.status==='emergency'?`<button class="btn btn-sm" style="background:rgba(255,59,59,0.1);color:var(--emergency);border:1px solid rgba(255,59,59,0.2);">🚨 Alert</button>`:''}
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/iot-monitor.js"></script><script src="js/components.js"></script>
+<script>
+function approvePartner(name){alert(`✅ Partner request from ${name} approved! Onboarding email sent.`);}
+function rejectPartner(name){if(confirm(`Reject ${name}'s request?`))alert(`❌ Request rejected. Notification sent to ${name}.`);}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof Chart==='undefined')return;
+  const opts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7280',font:{size:11}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7280',font:{size:11}}}}};
+  new Chart(document.getElementById('admin-revenue'),{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{data:[1200000,1500000,1800000,2100000,2800000,4280000],borderColor:'#00ff9f',backgroundColor:'rgba(0,255,159,0.08)',borderWidth:2,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#00ff9f'}]},options:opts});
+  new Chart(document.getElementById('admin-users'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{data:[3200,4100,5800,6200,7400,8900],backgroundColor:'rgba(0,180,255,0.2)',borderColor:'#00b4ff',borderWidth:2,borderRadius:4}]},options:opts});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltX — Become a Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" /><link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" /><link rel="stylesheet" href="css/navbar.css" /><link rel="stylesheet" href="css/home.css" />
+  <style>
+    body { padding-top: var(--navbar-h); }
+    .step-indicator { display: flex; gap: 0; margin-bottom: 40px; }
+    .step-ind { flex: 1; padding: 12px 16px; text-align: center; font-size: 13px; font-weight: 600; border-bottom: 2px solid var(--border); color: var(--text-muted); transition: all var(--transition); }
+    .step-ind.active { border-bottom-color: var(--accent); color: var(--accent); }
+    .step-ind.done { border-bottom-color: var(--accent); color: var(--accent); opacity: 0.6; }
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeInScale 0.3s ease; }
+    .upload-zone { border: 2px dashed var(--border); border-radius: var(--radius-lg); padding: 32px; text-align: center; cursor: pointer; transition: all var(--transition); }
+    .upload-zone:hover { border-color: var(--accent); background: var(--accent-glow); }
+    .earnings-card { background: linear-gradient(135deg, rgba(0,255,159,0.1), rgba(0,180,255,0.05)); border: 1px solid var(--border-accent); border-radius: var(--radius-xl); padding: 32px; text-align: center; }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.3;"></canvas>
+  <div id="navbar-placeholder" data-page="partner"></div>
+
+  <!-- Hero -->
+  <section style="padding:80px 0 60px;text-align:center;position:relative;z-index:1;">
+    <div class="container">
+      <div class="hero-eyebrow" style="display:inline-flex;margin-bottom:20px;">
+        <span class="dot"></span> Partner Network
+      </div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:16px;">
+        Earn Money With Your <span class="gradient-text">Home Charger</span>
+      </h1>
+      <p style="font-size:1.1rem;color:var(--text-secondary);max-width:560px;margin:0 auto 40px;">
+        List your EV charger on VoltX and earn ₹15,000–₹25,000/month. Full verification, trust scoring, and revenue dashboard included.
+      </p>
+      <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;">
+        ${[['₹18K','Avg Monthly Earnings'],['4.8★','Partner Trust Score'],['2,400+','Active Partners'],['24/7','Support']].map(([v,l])=>`
+          <div style="text-align:center;">
+            <div style="font-size:2rem;font-weight:800;color:var(--accent);">${v}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${l}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Form -->
+  <section style="padding:0 0 80px;position:relative;z-index:1;">
+    <div class="container-sm">
+      <div class="card card-body">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">Partner Registration</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">Complete verification required to prevent fake chargers and ensure user safety.</p>
+
+        <!-- Step Indicators -->
+        <div class="step-indicator">
+          <div class="step-ind active" id="ind-1">1. Identity</div>
+          <div class="step-ind" id="ind-2">2. Charger</div>
+          <div class="step-ind" id="ind-3">3. Hardware</div>
+          <div class="step-ind" id="ind-4">4. Bank</div>
+          <div class="step-ind" id="ind-5">5. Review</div>
+        </div>
+
+        <!-- Step 1: Identity -->
+        <div class="form-step active" id="step-1">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" placeholder="Rahul Kumar" /></div>
+            <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" placeholder="+91 98765 43210" /></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="rahul@example.com" /></div>
+            <div class="form-group"><label class="form-label">OTP Verification</label>
+              <div style="display:flex;gap:8px;">
+                <input class="form-input" placeholder="Enter OTP" style="flex:1;" />
+                <button class="btn btn-outline btn-sm" onclick="this.textContent='Sent ✓';this.disabled=true;">Send OTP</button>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Aadhaar Number</label><input class="form-input" placeholder="XXXX XXXX XXXX" /></div>
+            <div class="form-group"><label class="form-label">PAN Number</label><input class="form-input" placeholder="ABCDE1234F" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="nextStep(1)">Next: Charger Details →</button>
+        </div>
+
+        <!-- Step 2: Charger -->
+        <div class="form-step" id="step-2">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div class="form-group"><label class="form-label">Charger Location</label><input class="form-input" placeholder="Full address" /></div>
+            <div class="form-group"><label class="form-label">GPS Coordinates</label>
+              <div style="display:flex;gap:8px;">
+                <input class="form-input" placeholder="Lat, Long" style="flex:1;" />
+                <button class="btn btn-outline btn-sm" onclick="this.textContent='📍 Got';this.previousElementSibling.value='12.9716, 77.5946';">📍 Pin</button>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Connector Type</label>
+              <select class="form-input"><option>CCS2</option><option>Type2</option><option>CHAdeMO</option><option>Tesla</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">Charging Speed</label>
+              <select class="form-input"><option>Level 1 (3.3kW)</option><option>Level 2 (7.4kW)</option><option>DC Fast (50kW+)</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">Price per kWh (₹)</label><input type="number" class="form-input" placeholder="15" /></div>
+            <div class="form-group"><label class="form-label">Available Hours</label><input class="form-input" placeholder="06:00 – 22:00" /></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div class="upload-zone" onclick="this.querySelector('input').click()">
+              <div style="font-size:32px;margin-bottom:8px;">📸</div>
+              <div style="font-size:14px;font-weight:600;">Charger Photos</div>
+              <div style="font-size:12px;color:var(--text-muted);">Upload 3+ clear images</div>
+              <input type="file" multiple accept="image/*" style="display:none;" />
+            </div>
+            <div class="upload-zone" onclick="this.querySelector('input').click()">
+              <div style="font-size:32px;margin-bottom:8px;">🔌</div>
+              <div style="font-size:14px;font-weight:600;">Wiring Diagram</div>
+              <div style="font-size:12px;color:var(--text-muted);">Upload wiring images</div>
+              <input type="file" multiple accept="image/*" style="display:none;" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="prevStep(2)">← Back</button>
+            <button class="btn btn-primary" onclick="nextStep(2)">Next: Hardware Verification →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Hardware -->
+        <div class="form-step" id="step-3">
+          <div style="background:rgba(0,255,159,0.04);border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px;">
+            <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px;">Required IoT Hardware</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:13px;">
+              ${['ESP32 Controller','ACS712 Current Sensor','ZMPT101B Voltage Sensor','Relay Module','RFID RC522 Module','SOS Emergency Button'].map(h=>`
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input type="checkbox" style="accent-color:var(--accent);" /> ${h}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label">ESP32 Device ID</label>
+            <input class="form-input" placeholder="VX-ESP32-XXXXXXXX" />
+            <span class="form-hint">Found on your ESP32 module label</span>
+          </div>
+          <div style="background:rgba(255,59,59,0.06);border:1px solid rgba(255,59,59,0.2);border-radius:var(--radius);padding:16px;margin-bottom:20px;">
+            <div style="font-size:13px;font-weight:700;color:var(--emergency);margin-bottom:8px;">🛡️ Safety Requirements (Mandatory)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;">
+              ${['Proper earthing installed','Circuit breaker (min 32A)','Fire protection system','SOS emergency button wired','Relay cutoff tested'].map(r=>`
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text-secondary);">
+                  <input type="checkbox" style="accent-color:var(--emergency);" required /> ${r}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="prevStep(3)">← Back</button>
+            <button class="btn btn-primary" onclick="nextStep(3)">Next: Bank Details →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Bank -->
+        <div class="form-step" id="step-4">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+            <div class="form-group"><label class="form-label">Account Holder Name</label><input class="form-input" placeholder="Rahul Kumar" /></div>
+            <div class="form-group"><label class="form-label">Bank Name</label><input class="form-input" placeholder="State Bank of India" /></div>
+            <div class="form-group"><label class="form-label">Account Number</label><input class="form-input" placeholder="XXXXXXXXXXXX" /></div>
+            <div class="form-group"><label class="form-label">IFSC Code</label><input class="form-input" placeholder="SBIN0001234" /></div>
+            <div class="form-group"><label class="form-label">UPI ID</label><input class="form-input" placeholder="rahul@upi" /></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="prevStep(4)">← Back</button>
+            <button class="btn btn-primary" onclick="nextStep(4)">Review Application →</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Review -->
+        <div class="form-step" id="step-5">
+          <div style="text-align:center;padding:20px 0;">
+            <div style="font-size:48px;margin-bottom:16px;">🎉</div>
+            <h3 style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:8px;">Application Ready!</h3>
+            <p style="color:var(--text-muted);margin-bottom:24px;">Your partner application will be reviewed within 48 hours. You'll receive an email with next steps.</p>
+            <div style="background:var(--bg-glass);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:left;margin-bottom:24px;">
+              <div style="font-size:14px;font-weight:700;margin-bottom:12px;">What happens next?</div>
+              ${['Identity verification (24h)','Hardware inspection call','GPS location verification','IoT device pairing','Go live on VoltX network'].map((s,i)=>`
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;color:var(--text-secondary);">
+                  <div style="width:24px;height:24px;border-radius:50%;background:var(--accent-glow);border:1px solid var(--border-accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);">${i+1}</div>
+                  ${s}
+                </div>
+              `).join('')}
+            </div>
+            <button class="btn btn-primary btn-lg btn-full" onclick="submitApplication()">
+              🚀 Submit Application
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/firebase-mock.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/components.js"></script>
+
+  <script>
+    let currentStep = 1;
+    function nextStep(from) {
+      document.getElementById(`step-${from}`).classList.remove('active');
+      document.getElementById(`ind-${from}`).classList.remove('active');
+      document.getElementById(`ind-${from}`).classList.add('done');
+      currentStep = from + 1;
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      document.getElementById(`ind-${currentStep}`).classList.add('active');
+    }
+    function prevStep(from) {
+      document.getElementById(`step-${from}`).classList.remove('active');
+      document.getElementById(`ind-${from}`).classList.remove('active');
+      currentStep = from - 1;
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      document.getElementById(`ind-${currentStep}`).classList.remove('done');
+      document.getElementById(`ind-${currentStep}`).classList.add('active');
+    }
+    function submitApplication() {
+      alert('✅ Application submitted! You will receive a confirmation email within 24 hours.\n\nApplication ID: VX-PARTNER-' + Math.random().toString(36).slice(2,8).toUpperCase());
+      location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

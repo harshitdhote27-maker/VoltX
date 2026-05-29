@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltX — User Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="navbar-placeholder" data-page="dashboard"></div>
+  <div id="emergency-modal-placeholder"></div>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sb-avatar">A</div>
+          <div>
+            <div class="sidebar-user-name" id="sb-name">Arjun Sharma</div>
+            <div class="sidebar-user-role" id="sb-role">VoltX Pro</div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="dashboard.html" class="sidebar-link active"><span class="icon">📊</span> Dashboard</a>
+        <a href="booking.html" class="sidebar-link"><span class="icon">📅</span> Book a Slot</a>
+        <a href="stations.html" class="sidebar-link"><span class="icon">🗺️</span> Find Stations</a>
+        <a href="history.html" class="sidebar-link"><span class="icon">📋</span> Charging History</a>
+
+        <div class="sidebar-section-label">Account</div>
+        <a href="wallet.html" class="sidebar-link"><span class="icon">💳</span> Wallet & Payments</a>
+        <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="badge-count">3</span></a>
+        <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile & Settings</a>
+
+        <div class="sidebar-section-label">Tools</div>
+        <a href="analytics.html" class="sidebar-link"><span class="icon">📈</span> Analytics</a>
+        <a href="emergency.html" class="sidebar-link"><span class="icon">🚨</span> Emergency Monitor</a>
+        <a href="help.html" class="sidebar-link"><span class="icon">❓</span> Help & Support</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm btn-full" onclick="VoltXDB.Auth.logout();location.href='login.html'">
+          🚪 Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div>
+          <h1 class="dashboard-title">Welcome back, <span class="text-accent" id="dash-name">Arjun</span> 👋</h1>
+          <p class="dashboard-subtitle" id="dash-date">Thursday, May 7, 2026 · VoltX Pro Member</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
+          <a href="booking.html" class="btn btn-primary">⚡ Book Now</a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="card kpi-card" style="--kpi-color:var(--accent);--kpi-bg:var(--accent-glow);">
+          <div class="kpi-header">
+            <div class="kpi-icon">⚡</div>
+            <span class="kpi-trend up">↑ 12%</span>
+          </div>
+          <div class="kpi-value text-accent" data-counter data-target="47">0</div>
+          <div class="kpi-label">Total Sessions</div>
+        </div>
+        <div class="card kpi-card" style="--kpi-color:var(--info);--kpi-bg:var(--info-glow);">
+          <div class="kpi-header">
+            <div class="kpi-icon" style="background:var(--info-glow);">🔋</div>
+            <span class="kpi-trend up">↑ 8%</span>
+          </div>
+          <div class="kpi-value" style="color:var(--info);" data-counter data-target="284" data-suffix=" kWh">0</div>
+          <div class="kpi-label">Energy Consumed</div>
+        </div>
+        <div class="card kpi-card" style="--kpi-color:var(--warning);--kpi-bg:var(--warning-glow);">
+          <div class="kpi-header">
+            <div class="kpi-icon" style="background:var(--warning-glow);">💰</div>
+            <span class="kpi-trend down">↓ 3%</span>
+          </div>
+          <div class="kpi-value" style="color:var(--warning);" data-counter data-prefix="₹" data-target="4280">0</div>
+          <div class="kpi-label">Total Spent</div>
+        </div>
+        <div class="card kpi-card" style="--kpi-color:var(--partner);--kpi-bg:var(--partner-glow);">
+          <div class="kpi-header">
+            <div class="kpi-icon" style="background:var(--partner-glow);">💳</div>
+            <span class="kpi-trend up">↑ 5%</span>
+          </div>
+          <div class="kpi-value" style="color:var(--partner);" data-counter data-prefix="₹" data-target="1250">0</div>
+          <div class="kpi-label">Wallet Balance</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid-2" style="margin-bottom:24px;">
+        <!-- Energy Chart -->
+        <div class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Energy Usage</div>
+              <div class="chart-subtitle">Last 7 days (kWh)</div>
+            </div>
+            <select class="form-input" style="width:auto;padding:6px 12px;font-size:12px;">
+              <option>7 Days</option>
+              <option>30 Days</option>
+              <option>3 Months</option>
+            </select>
+          </div>
+          <div class="chart-container" style="height:200px;">
+            <canvas id="energy-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Session Progress -->
+        <div class="card chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Current Session</div>
+              <div class="chart-subtitle" id="session-station">VoltX Hub — Koramangala</div>
+            </div>
+            <span class="badge badge-green">● Live</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:24px;">
+            <div class="session-progress">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="54" fill="none" stroke="var(--border)" stroke-width="10"/>
+                <circle id="battery-circle" cx="80" cy="80" r="54" fill="none"
+                  stroke="url(#grad)" stroke-width="10" stroke-linecap="round"
+                  style="transition:stroke-dashoffset 1s ease;"/>
+                <defs>
+                  <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00ff9f"/>
+                    <stop offset="100%" style="stop-color:#00b4ff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="session-progress-text">
+                <div class="session-percent" id="iot-battery">67%</div>
+                <div class="session-label">Charged</div>
+              </div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Voltage</div>
+                <div style="font-size:18px;font-weight:700;color:var(--accent);font-family:var(--font-mono);" id="iot-voltage">230.4 V</div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Current</div>
+                <div style="font-size:18px;font-weight:700;color:var(--info);font-family:var(--font-mono);" id="iot-current">18.6 A</div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">ETA</div>
+                <div style="font-size:18px;font-weight:700;color:var(--warning);font-family:var(--font-mono);" id="iot-eta">23 min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IoT Monitor Row -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:16px;font-weight:700;">⚡ Live IoT Monitor</div>
+            <div style="font-size:13px;color:var(--text-muted);">ESP32 Node — Station VX-101</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="status-dot available"></span>
+            <span style="font-size:13px;color:var(--accent);">Connected</span>
+            <span class="badge badge-green">RFID Auth</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="iot-grid">
+            ${[
+              ['iot-voltage','Voltage','V','voltage-bar',100],
+              ['iot-current','Current','A','current-bar',60],
+              ['iot-power','Power','W','power-bar',30],
+              ['iot-temperature','Temperature','°C','temp-bar',48],
+              ['iot-energy','Energy','kWh','energy-bar',70],
+              ['iot-duration','Duration','','',0],
+            ].map(([id, label, unit, barId, barW]) => `
+              <div class="card iot-metric">
+                <div class="iot-value" id="${id}">—</div>
+                <div class="iot-unit">${unit}</div>
+                <div class="iot-label">${label}</div>
+                ${barId ? `<div class="iot-bar"><div class="iot-bar-fill" id="${barId}" style="width:${barW}%;"></div></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <div style="margin-top:20px;height:120px;">
+            <canvas id="power-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings & Queue Row -->
+      <div class="grid-2" style="margin-bottom:24px;">
+        <!-- Upcoming Bookings -->
+        <div class="card">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:16px;font-weight:700;">📅 Upcoming Bookings</div>
+            <a href="history.html" style="font-size:13px;color:var(--accent);">View All →</a>
+          </div>
+          <div class="card-body" style="padding-top:8px;">
+            ${VoltXDB?.bookings?.filter(b => b.status === 'upcoming').map(b => `
+              <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);">
+                <div style="width:44px;height:44px;border-radius:var(--radius);background:var(--accent-glow);border:1px solid var(--border-accent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">⚡</div>
+                <div style="flex:1;">
+                  <div style="font-size:14px;font-weight:600;">${b.stationName}</div>
+                  <div style="font-size:12px;color:var(--text-muted);">${b.date} · ${b.time} · ${b.duration} min · ${b.connector}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:14px;font-weight:700;color:var(--accent);">₹${b.cost}</div>
+                  <span class="badge badge-blue" style="font-size:10px;">${b.status}</span>
+                </div>
+              </div>
+            `).join('') || '<p style="color:var(--text-muted);text-align:center;padding:20px;">No upcoming bookings</p>'}
+          </div>
+        </div>
+
+        <!-- Waiting Queue -->
+        <div class="card">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:16px;font-weight:700;">⏳ Live Queue — VX-101</div>
+            <span class="badge badge-yellow">4 in queue</span>
+          </div>
+          <div class="card-body" style="padding-top:8px;">
+            ${VoltXDB?.queue?.map(q => `
+              <div class="queue-item">
+                <div class="queue-position">${q.position}</div>
+                <div class="queue-info">
+                  <div class="queue-name">${q.name}</div>
+                  <div class="queue-detail">${q.vehicle} · ${q.connector}</div>
+                </div>
+                <div class="queue-wait">${q.wait}</div>
+              </div>
+            `).join('') || ''}
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications & Emergency -->
+      <div class="grid-2">
+        <!-- Recent Notifications -->
+        <div class="card">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:16px;font-weight:700;">🔔 Notifications</div>
+            <a href="notifications.html" style="font-size:13px;color:var(--accent);">View All →</a>
+          </div>
+          <div class="card-body" style="padding-top:8px;">
+            ${VoltXDB?.notifications?.slice(0,4).map(n => `
+              <div class="notif-item ${n.unread ? 'unread' : ''}">
+                <div class="notif-icon" style="background:${n.type==='emergency'?'rgba(255,59,59,0.12)':n.type==='success'?'var(--accent-glow)':'var(--bg-glass)'};">${n.icon}</div>
+                <div class="notif-content">
+                  <div class="notif-title">${n.title}</div>
+                  <div class="notif-text">${n.text}</div>
+                  <div class="notif-time">${n.time}</div>
+                </div>
+                ${n.unread ? '<div style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;"></div>' : ''}
+              </div>
+            `).join('') || ''}
+          </div>
+        </div>
+
+        <!-- Emergency Panel -->
+        <div class="card emergency-panel">
+          <div class="emergency-header">
+            <span class="emergency-icon">🚨</span>
+            <div>
+              <div class="emergency-title">Emergency Monitor</div>
+              <div style="font-size:12px;color:var(--text-muted);">Station VX-104 — Active Alert</div>
+            </div>
+            <a href="emergency.html" class="btn btn-sm" style="margin-left:auto;background:rgba(255,59,59,0.15);color:var(--emergency);border:1px solid rgba(255,59,59,0.3);">View →</a>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+              ${[
+                ['Station','VX-104'],['Status','🚨 Emergency'],['Relay','OFF'],['Time','14:32:07'],
+              ].map(([l,v]) => `
+                <div>
+                  <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">${l}</div>
+                  <div style="font-size:14px;font-weight:600;color:${v.includes('🚨')||v==='OFF'?'var(--emergency)':'var(--text-primary)'};">${v}</div>
+                </div>
+              `).join('')}
+            </div>
+            <button class="btn btn-emergency btn-full btn-sm" id="sos-trigger">
+              🆘 Trigger SOS Test
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer-placeholder"></div>
+
+  <script src="js/firebase-mock.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/iot-monitor.js"></script>
+  <script src="js/components.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Update user info
+      const user = VoltXDB.Auth.getUser() || { name: 'Arjun Sharma', role: 'user', wallet: 1250 };
+      const name = user.name.split(' ')[0];
+      document.getElementById('dash-name').textContent = name;
+      document.getElementById('sb-name').textContent = user.name;
+      document.getElementById('sb-avatar').textContent = user.name.charAt(0);
+      document.getElementById('dash-date').textContent =
+        new Date().toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) + ' · VoltX Pro Member';
+
+      // Energy Chart
+      const ctx = document.getElementById('energy-chart');
+      if (ctx && typeof Chart !== 'undefined') {
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+            datasets: [{
+              label: 'kWh',
+              data: [28, 42, 35, 58, 22, 67, 45],
+              backgroundColor: 'rgba(0,255,159,0.2)',
+              borderColor: '#00ff9f',
+              borderWidth: 2,
+              borderRadius: 6,
+            }],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#6b7280', font: { size: 11 } } },
+              y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#6b7280', font: { size: 11 } } },
+            },
+          },
+        });
+      }
+    });
+  </script>
+</body>
+</html>

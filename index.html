@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VoltX — Smart EV Charging Ecosystem" />
+  <title>VoltX — Smart EV Charging</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/home.css" />
+
+  <style>
+    body { min-height: 100vh; }
+    .hero { padding-top: var(--navbar-h); }
+    .hero-content { padding: 24px 0; }
+    .hero-actions { flex-wrap: wrap; }
+    .stats-bar { margin-top: 0; }
+    .feature-card { min-height: 220px; }
+    .map-section { padding-bottom: 60px; }
+    #voltx-map { min-height: 320px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-card); }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <header id="navbar" class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <span class="logo-icon">⚡</span>
+        Volt<span>X</span>
+      </a>
+      <nav class="navbar-nav">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="stations.html">Stations</a>
+        <a class="nav-link" href="booking.html">Booking</a>
+        <a class="nav-link" href="partner.html">Partner</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <div class="navbar-actions">
+        <a class="btn btn-outline btn-sm" href="login.html">Sign In</a>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu">
+      <a class="nav-link active" href="index.html">Home</a>
+      <a class="nav-link" href="stations.html">Stations</a>
+      <a class="nav-link" href="booking.html">Booking</a>
+      <a class="nav-link" href="partner.html">Partner</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="login.html">Sign In</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:calc(100vh - var(--navbar-h));">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            Intelligent EV Charging Platform
+          </div>
+          <h1 class="hero-title">
+            Powering The<br />
+            <span class="gradient-text">Future Of Smart</span><br />
+            EV Mobility
+          </h1>
+          <p class="hero-subtitle">
+            VoltX connects drivers, charging partners, and real-time IoT infrastructure for safer, faster, and smarter electric vehicle charging.
+          </p>
+          <div class="hero-actions">
+            <a href="stations.html" class="btn btn-primary btn-lg">🗺️ Find Stations</a>
+            <a href="booking.html" class="btn btn-outline btn-lg">📅 Book Slot</a>
+            <a href="partner.html" class="btn btn-ghost btn-lg">🤝 Become Partner</a>
+          </div>
+          <div style="display:flex;gap:24px;margin-top:32px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);">
+            <span style="display:flex;align-items:center;gap:8px;"><span class="status-dot available"></span> 500+ Stations</span>
+            <span style="display:flex;align-items:center;gap:8px;"><span class="status-dot charging"></span> Real-time IoT</span>
+            <span style="display:flex;align-items:center;gap:8px;"><span class="status-dot partner"></span> Partner Network</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-charger">
+            <div class="charger-ring charger-ring-1"><div class="charger-dot"></div></div>
+            <div class="charger-ring charger-ring-2"></div>
+            <div class="charger-body">
+              <div class="charger-screen">⚡</div>
+              <div style="text-align:center;padding:10px;font-size:13px;color:var(--accent);font-family:var(--font-mono);">
+                <div>230.4 V</div>
+                <div>42.8 kW</div>
+              </div>
+              <div class="charger-port"></div>
+              <div style="text-align:center;padding:12px;">
+                <div style="height:6px;background:var(--border);border-radius:3px;margin:0 20px;">
+                  <div style="width:66%;height:100%;background:linear-gradient(90deg,var(--accent),#00b4ff);border-radius:3px;box-shadow:0 0 10px var(--accent-glow);"></div>
+                </div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:6px;font-family:var(--font-mono);">67% Charged</div>
+              </div>
+            </div>
+            <div class="charger-cable"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item"><span class="stat-icon">🏢</span><div class="stat-value">547+</div><div class="stat-label">Charging Stations</div></div>
+          <div class="stat-item"><span class="stat-icon">⚡</span><div class="stat-value">2,184+</div><div class="stat-label">Active Chargers</div></div>
+          <div class="stat-item"><span class="stat-icon">🔋</span><div class="stat-value">1,240 MWh</div><div class="stat-label">Energy Delivered</div></div>
+          <div class="stat-item"><span class="stat-icon">👥</span><div class="stat-value">89,420+</div><div class="stat-label">Total Users</div></div>
+          <div class="stat-item"><span class="stat-icon">🔌</span><div class="stat-value">342</div><div class="stat-label">Live Sessions</div></div>
+          <div class="stat-item"><span class="stat-icon">🚨</span><div class="stat-value">3</div><div class="stat-label">Emergency Alerts</div></div>
+          <div class="stat-item"><span class="stat-icon">💰</span><div class="stat-value">₹4.28M</div><div class="stat-label">Partner Earnings</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:40px;">
+          <div class="section-eyebrow">Platform Features</div>
+          <h2 class="section-title">Built For <span class="gradient-text">Smart EV Charging</span></h2>
+          <p class="section-subtitle">A complete IoT-enabled charging ecosystem for drivers, partners, and operators.</p>
+        </div>
+        <div class="grid-3" style="gap:24px;">
+          <div class="card feature-card"><div class="card-body"><h3>Live Station Map</h3><p>Find nearby chargers with live availability, route guidance, and partner stations.</p></div></div>
+          <div class="card feature-card"><div class="card-body"><h3>Smart Booking</h3><p>Secure your charging slot with smart booking and 5-minute hold timers.</p></div></div>
+          <div class="card feature-card"><div class="card-body"><h3>IoT Monitoring</h3><p>Monitor power, temperature, and status in real time from connected stations.</p></div></div>
+          <div class="card feature-card"><div class="card-body"><h3>Emergency System</h3><p>Instant SOS alerts, relay cutoff, and emergency tracking for safer charging.</p></div></div>
+          <div class="card feature-card"><div class="card-body"><h3>Partner Dashboard</h3><p>Manage chargers, earnings, and bookings with a partner-oriented control panel.</p></div></div>
+          <div class="card feature-card"><div class="card-body"><h3>Wallet & Payments</h3><p>Easy wallet top-up, payment history, and revenue management for users.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section map-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <div class="section-eyebrow">Live Network</div>
+          <h2 class="section-title">Find Stations <span class="gradient-text">Near You</span></h2>
+          <p class="section-subtitle">Explore the VoltX charging network and choose the best station for your next charge.</p>
+        </div>
+        <div id="voltx-map"></div>
+        <div style="text-align:center;margin-top:28px;"><a href="stations.html" class="btn btn-primary btn-lg">View All Stations</a></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('hamburger')?.classList.remove('open');
+          document.getElementById('mobile-menu')?.classList.remove('open');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

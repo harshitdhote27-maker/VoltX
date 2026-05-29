@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Charging History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/><link rel="stylesheet" href="css/dashboard.css"/>
+<style>body{padding-top:var(--navbar-h);}.history-page{padding:40px 0;}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page=""></div>
+<div class="history-page">
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;" class="reveal">
+    <div>
+      <h1 style="font-size:1.75rem;font-weight:800;">📋 Charging History</h1>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">All your past and upcoming charging sessions</p>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="exportHistory()">📥 Export CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="downloadReport()">📄 Download Report</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="kpi-grid" style="margin-bottom:24px;">
+    <div class="card kpi-card" style="--kpi-color:var(--accent);"><div class="kpi-header"><div class="kpi-icon">⚡</div></div><div class="kpi-value text-accent" data-counter data-target="47">0</div><div class="kpi-label">Total Sessions</div></div>
+    <div class="card kpi-card" style="--kpi-color:var(--info);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--info-glow);">🔋</div></div><div class="kpi-value" style="color:var(--info);" data-counter data-target="284" data-suffix=" kWh">0</div><div class="kpi-label">Energy Consumed</div></div>
+    <div class="card kpi-card" style="--kpi-color:var(--warning);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--warning-glow);">💰</div></div><div class="kpi-value" style="color:var(--warning);" data-counter data-prefix="₹" data-target="4280">0</div><div class="kpi-label">Total Spent</div></div>
+    <div class="card kpi-card" style="--kpi-color:var(--partner);"><div class="kpi-header"><div class="kpi-icon" style="background:var(--partner-glow);">⏱️</div></div><div class="kpi-value" style="color:var(--partner);" data-counter data-target="94" data-suffix=" hrs">0</div><div class="kpi-label">Total Time</div></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card card-body" style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;" class="reveal">
+    <input type="text" class="form-input" placeholder="🔍 Search by station, date..." style="flex:1;min-width:200px;" oninput="filterHistory(this.value)"/>
+    <select class="form-input" style="width:auto;" onchange="filterByStatus(this.value)">
+      <option value="">All Status</option><option value="completed">Completed</option><option value="upcoming">Upcoming</option><option value="cancelled">Cancelled</option>
+    </select>
+    <select class="form-input" style="width:auto;">
+      <option>All Time</option><option>This Month</option><option>Last 3 Months</option><option>This Year</option>
+    </select>
+  </div>
+
+  <!-- History Table -->
+  <div class="card reveal" style="overflow-x:auto;">
+    <table class="data-table" id="history-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th><th>Station</th><th>Date & Time</th><th>Duration</th><th>Energy</th><th>Cost</th><th>Connector</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="history-body">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+<script>
+const fullHistory=[
+  ...VoltXDB.bookings,
+  {id:'BK-005',stationName:'VoltX Mega — Electronic City',date:'2026-04-28',time:'11:00',duration:90,status:'completed',cost:330,connector:'DC Fast'},
+  {id:'BK-006',stationName:'VoltX Hub — Koramangala',date:'2026-04-20',time:'16:30',duration:60,status:'completed',cost:180,connector:'CCS2'},
+  {id:'BK-007',stationName:'Partner Hub — MG Road',date:'2026-04-15',time:'09:00',duration:45,status:'cancelled',cost:0,connector:'CCS2'},
+];
+
+function renderHistory(data){
+  document.getElementById('history-body').innerHTML=data.map(b=>`
+    <tr>
+      <td><strong style="color:var(--accent);font-family:var(--font-mono);font-size:12px;">${b.id}</strong></td>
+      <td>${b.stationName}</td>
+      <td>${b.date} ${b.time}</td>
+      <td>${b.duration} min</td>
+      <td>${Math.round(b.duration/60*7.4*10)/10} kWh</td>
+      <td style="color:var(--accent);font-weight:700;">₹${b.cost}</td>
+      <td><span class="badge badge-blue">${b.connector}</span></td>
+      <td><span class="badge ${b.status==='completed'?'badge-green':b.status==='upcoming'?'badge-blue':'badge-red'}">${b.status}</span></td>
+      <td>
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-ghost btn-sm" onclick="downloadInvoice('${b.id}')">📄</button>
+          ${b.status==='upcoming'?`<button class="btn btn-sm" style="background:rgba(255,59,59,0.1);color:var(--emergency);border:1px solid rgba(255,59,59,0.2);" onclick="cancelBooking('${b.id}')">Cancel</button>`:''}
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterHistory(q){renderHistory(fullHistory.filter(b=>b.stationName.toLowerCase().includes(q.toLowerCase())||b.id.toLowerCase().includes(q.toLowerCase())));}
+function filterByStatus(s){renderHistory(s?fullHistory.filter(b=>b.status===s):fullHistory);}
+function downloadInvoice(id){alert(`📄 Invoice for ${id} downloaded as PDF`);}
+function cancelBooking(id){if(confirm('Cancel this booking?')){alert(`✅ Booking ${id} cancelled. Refund processed within 5 business days.`);}}
+function exportHistory(){alert('📥 Charging history exported to voltx_history.csv');}
+function downloadReport(){alert('📄 Monthly report downloaded as PDF');}
+
+document.addEventListener('DOMContentLoaded',()=>renderHistory(fullHistory));
+</script>
+</body>
+</html>

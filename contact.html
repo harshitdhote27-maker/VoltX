@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Contact Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/>
+<style>body{padding-top:var(--navbar-h);}.contact-info-card{padding:24px;display:flex;align-items:flex-start;gap:16px;}.contact-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--accent-glow);border:1px solid var(--border-accent);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page="about"></div>
+
+<section style="padding:80px 0 60px;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,255,159,0.08) 0%,transparent 60%);">
+  <div class="container">
+    <div class="hero-eyebrow" style="display:inline-flex;margin-bottom:20px;"><span class="dot"></span>Get In Touch</div>
+    <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-bottom:16px;">Contact <span class="gradient-text">VoltX</span></h1>
+    <p style="color:var(--text-secondary);max-width:500px;margin:0 auto;">Have a question, partnership inquiry, or need support? We're here 24/7.</p>
+  </div>
+</section>
+
+<section style="padding:60px 0 80px;">
+  <div class="container">
+    <div class="grid-2" style="gap:40px;align-items:start;">
+      <!-- Contact Form -->
+      <div class="card card-body reveal-left">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:24px;">Send a Message</h2>
+        <form id="contact-form" style="display:flex;flex-direction:column;gap:16px;" onsubmit="submitContact(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" placeholder="Arjun Sharma" required/></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com" required/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Subject</label>
+            <select class="form-input">
+              <option>General Inquiry</option><option>Technical Support</option><option>Partnership</option><option>Emergency Report</option><option>Billing Issue</option><option>Press & Media</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" rows="5" placeholder="Describe your query in detail..." required style="resize:vertical;"></textarea></div>
+          <div class="form-group"><label class="form-label">Priority</label>
+            <div style="display:flex;gap:8px;">
+              ${['Normal','High','Emergency'].map((p,i)=>`<label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;color:var(--text-secondary);"><input type="radio" name="priority" value="${p}" ${i===0?'checked':''} style="accent-color:var(--accent);"/> ${p}</label>`).join('')}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="contact-btn">📨 Send Message</button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div style="display:flex;flex-direction:column;gap:16px;" class="reveal-right">
+        ${[
+          ['📧','Email Support','support@voltx.io','Available 24/7 · Response within 2 hours'],
+          ['📞','Phone Support','+91 1800-VOLTX-00','Mon–Sat 9AM–9PM IST'],
+          ['💬','Live Chat','chat.voltx.io','Average response: 3 minutes'],
+          ['🏢','Headquarters','Bengaluru, Karnataka, India','VoltX Tech Park, Electronic City'],
+          ['🚨','Emergency Hotline','+91 1800-SOS-VOLTX','24/7 for station emergencies'],
+        ].map(([icon,title,val,sub])=>`
+          <div class="card contact-info-card hover-lift">
+            <div class="contact-icon">${icon}</div>
+            <div>
+              <div style="font-size:13px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">${title}</div>
+              <div style="font-size:15px;font-weight:700;color:var(--accent);margin-top:2px;">${val}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${sub}</div>
+            </div>
+          </div>
+        `).join('')}
+
+        <div class="card card-body" style="background:linear-gradient(135deg,rgba(0,255,159,0.08),rgba(0,180,255,0.05));border-color:var(--border-accent);">
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px;">🤝 Partnership Inquiries</div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Interested in integrating VoltX into your EV fleet, real estate, or smart city project?</p>
+          <a href="partner.html" class="btn btn-outline btn-sm btn-full">Become a Partner →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+<script>
+function submitContact(e){
+  e.preventDefault();
+  const btn=document.getElementById('contact-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Sending...';
+  setTimeout(()=>{btn.innerHTML='✅ Message Sent!';btn.style.background='var(--accent)';setTimeout(()=>{btn.disabled=false;btn.innerHTML='📨 Send Message';btn.style.background='';e.target.reset();},3000);},1500);
+}
+</script>
+</body>
+</html>

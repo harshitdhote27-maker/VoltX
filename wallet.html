@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Wallet & Payments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/><link rel="stylesheet" href="css/dashboard.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>body{padding-top:var(--navbar-h);}.wallet-page{padding:40px 0;}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page=""></div>
+<div class="wallet-page">
+<div class="container">
+  <div style="margin-bottom:28px;" class="reveal">
+    <h1 style="font-size:1.75rem;font-weight:800;">💳 Wallet & Payments</h1>
+    <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">Manage your VoltX wallet, payments, and transaction history</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px;align-items:start;">
+    <!-- Wallet Card -->
+    <div>
+      <div class="wallet-balance reveal" style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:8px;">VoltX Wallet Balance</div>
+        <div class="wallet-amount" data-counter data-prefix="₹" data-target="1250">₹0</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">VoltX Pro Member · RFID: VX-RFID-A3F2B1</div>
+        <div style="display:flex;gap:12px;margin-top:20px;justify-content:center;">
+          <button class="btn btn-primary" onclick="showRecharge()">+ Add Money</button>
+          <button class="btn btn-outline">↗ Transfer</button>
+          <button class="btn btn-ghost">📄 Statement</button>
+        </div>
+      </div>
+
+      <!-- Quick Recharge -->
+      <div class="card card-body reveal" id="recharge-panel" style="display:none;">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">Quick Recharge</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          ${[100,200,500,1000,2000].map(amt=>`<button class="btn btn-ghost btn-sm" onclick="setAmount(${amt})">₹${amt}</button>`).join('')}
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Custom Amount</label>
+          <input id="recharge-amount" type="number" class="form-input" placeholder="Enter amount" min="10" max="10000"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+          ${[['💳','Credit/Debit Card'],['📱','UPI'],['🍎','Apple Pay'],['🔵','Google Pay']].map(([icon,label])=>`<button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:8px;">${icon} ${label}</button>`).join('')}
+        </div>
+        <button class="btn btn-primary btn-full" onclick="processRecharge()">⚡ Recharge Now</button>
+      </div>
+
+      <!-- Spending Chart -->
+      <div class="card chart-card reveal" style="margin-top:16px;">
+        <div class="chart-header"><div><div class="chart-title">Spending Trend</div><div class="chart-subtitle">Last 6 months (₹)</div></div></div>
+        <div style="height:180px;"><canvas id="spend-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="card reveal">
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:16px;font-weight:700;">Transaction History</div>
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 Export</button>
+      </div>
+      <div style="padding:0 20px;">
+        <input type="text" class="form-input" placeholder="🔍 Search transactions..." style="width:100%;margin:12px 0;"/>
+      </div>
+      <div id="txn-list">
+        ${[
+          {icon:'⚡',label:'Charging — VX-101',date:'Today 14:32',amount:-180,type:'debit',ref:'TXN-001'},
+          {icon:'💰',label:'Wallet Recharge',date:'Today 10:00',amount:500,type:'credit',ref:'TXN-002'},
+          {icon:'⚡',label:'Charging — VX-103',date:'Yesterday 18:45',amount:-270,type:'debit',ref:'TXN-003'},
+          {icon:'↩️',label:'Refund — BK-003',date:'May 5',amount:126,type:'credit',ref:'TXN-004'},
+          {icon:'⚡',label:'Charging — VX-102',date:'May 3',amount:-126,type:'debit',ref:'TXN-005'},
+          {icon:'💰',label:'Wallet Recharge',date:'May 1',amount:1000,type:'credit',ref:'TXN-006'},
+          {icon:'⚡',label:'Charging — VX-105',date:'Apr 28',amount:-220,type:'debit',ref:'TXN-007'},
+        ].map(t=>`
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--border);">
+            <div style="width:40px;height:40px;border-radius:var(--radius);background:${t.type==='credit'?'var(--accent-glow)':'rgba(255,59,59,0.08)'};display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">${t.icon}</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;">${t.label}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${t.date} · ${t.ref}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px;font-weight:700;color:${t.type==='credit'?'var(--accent)':'var(--emergency)'};">${t.type==='credit'?'+':'-'}₹${Math.abs(t.amount)}</div>
+              <span class="badge ${t.type==='credit'?'badge-green':'badge-red'}" style="font-size:10px;">${t.type}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+<script>
+function showRecharge(){const p=document.getElementById('recharge-panel');p.style.display=p.style.display==='none'?'block':'none';}
+function setAmount(a){document.getElementById('recharge-amount').value=a;}
+function processRecharge(){
+  const amt=document.getElementById('recharge-amount').value;
+  if(!amt||amt<10){alert('Enter a valid amount (min ₹10)');return;}
+  alert(`✅ ₹${amt} added to your VoltX wallet!\nTransaction ID: TXN-${Date.now().toString().slice(-6)}`);
+  document.getElementById('recharge-panel').style.display='none';
+}
+function exportCSV(){alert('📥 Transaction history exported to voltx_transactions.csv');}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof Chart!=='undefined'){
+    new Chart(document.getElementById('spend-chart'),{
+      type:'line',
+      data:{labels:['Dec','Jan','Feb','Mar','Apr','May'],datasets:[{label:'Spent',data:[620,840,720,980,1100,816],borderColor:'#00ff9f',backgroundColor:'rgba(0,255,159,0.08)',borderWidth:2,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#00ff9f'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7280',font:{size:11}}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7280',font:{size:11}}}}},
+    });
+  }
+});
+</script>
+</body>
+</html>

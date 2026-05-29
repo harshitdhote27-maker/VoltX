@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VoltX — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/variables.css"/><link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/animations.css"/><link rel="stylesheet" href="css/navbar.css"/>
+<style>body{padding-top:var(--navbar-h);}.settings-page{padding:40px 0;max-width:800px;margin:0 auto;}.settings-section{margin-bottom:32px;}.settings-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border);}.toggle-switch{position:relative;width:44px;height:24px;cursor:pointer;}.toggle-switch input{opacity:0;width:0;height:0;}.toggle-slider{position:absolute;inset:0;border-radius:12px;background:var(--border);transition:0.3s;}.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:0.3s;}.toggle-switch input:checked+.toggle-slider{background:var(--accent);}.toggle-switch input:checked+.toggle-slider::before{transform:translateX(20px);}</style>
+</head>
+<body>
+<div id="navbar-placeholder" data-page=""></div>
+<div class="settings-page container">
+  <div style="margin-bottom:28px;" class="reveal">
+    <h1 style="font-size:1.75rem;font-weight:800;">⚙️ Settings</h1>
+    <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">Customize your VoltX experience</p>
+  </div>
+
+  <!-- Appearance -->
+  <div class="card card-body settings-section reveal">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;">🎨 Appearance</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Customize the look and feel</p>
+    <div class="settings-row">
+      <div><div style="font-size:14px;font-weight:600;">Dark Mode</div><div style="font-size:12px;color:var(--text-muted);">Use dark theme (recommended)</div></div>
+      <label class="toggle-switch"><input type="checkbox" checked onchange="ThemeManager.toggle()"/><span class="toggle-slider"></span></label>
+    </div>
+    <div class="settings-row">
+      <div><div style="font-size:14px;font-weight:600;">Animations</div><div style="font-size:12px;color:var(--text-muted);">Enable scroll and hover animations</div></div>
+      <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+    </div>
+    <div class="settings-row" style="border-bottom:none;">
+      <div><div style="font-size:14px;font-weight:600;">Compact Mode</div><div style="font-size:12px;color:var(--text-muted);">Reduce spacing for more content</div></div>
+      <label class="toggle-switch"><input type="checkbox"/><span class="toggle-slider"></span></label>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="card card-body settings-section reveal">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;">🔔 Notifications</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Control what alerts you receive</p>
+    ${[['Push Notifications','Browser push alerts','checked'],['Email Alerts','Booking confirmations and receipts','checked'],['SMS Alerts','Emergency and critical updates','checked'],['Charging Reminders','15 min before slot start','checked'],['Queue Updates','Position changes in waiting queue','checked'],['Promotional Emails','Offers and new features','']].map(([title,desc,checked])=>`
+      <div class="settings-row">
+        <div><div style="font-size:14px;font-weight:600;">${title}</div><div style="font-size:12px;color:var(--text-muted);">${desc}</div></div>
+        <label class="toggle-switch"><input type="checkbox" ${checked}/><span class="toggle-slider"></span></label>
+      </div>
+    `).join('')}
+  </div>
+
+  <!-- Privacy -->
+  <div class="card card-body settings-section reveal">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;">🔒 Privacy & Security</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Manage your data and security preferences</p>
+    ${[['Location Services','Allow VoltX to use your location for nearby stations','checked'],['Usage Analytics','Help improve VoltX by sharing anonymous usage data','checked'],['Two-Factor Auth','Require OTP on every login','checked'],['Session Timeout','Auto logout after 30 minutes of inactivity','']].map(([title,desc,checked])=>`
+      <div class="settings-row">
+        <div><div style="font-size:14px;font-weight:600;">${title}</div><div style="font-size:12px;color:var(--text-muted);">${desc}</div></div>
+        <label class="toggle-switch"><input type="checkbox" ${checked}/><span class="toggle-slider"></span></label>
+      </div>
+    `).join('')}
+  </div>
+
+  <!-- Charging Preferences -->
+  <div class="card card-body settings-section reveal">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;">⚡ Charging Preferences</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Default settings for booking</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="form-group"><label class="form-label">Default Duration</label><select class="form-input"><option>30 min</option><option selected>60 min</option><option>90 min</option></select></div>
+      <div class="form-group"><label class="form-label">Preferred Connector</label><select class="form-input"><option selected>CCS2</option><option>Type2</option><option>CHAdeMO</option><option>Tesla</option></select></div>
+      <div class="form-group"><label class="form-label">Search Radius</label><select class="form-input"><option>5 km</option><option>10 km</option><option selected>25 km</option><option>50 km</option></select></div>
+      <div class="form-group"><label class="form-label">Default Payment</label><select class="form-input"><option selected>VoltX Wallet</option><option>UPI</option><option>Credit Card</option></select></div>
+    </div>
+  </div>
+
+  <!-- Data -->
+  <div class="card card-body settings-section reveal" style="border-color:rgba(255,59,59,0.2);">
+    <h2 style="font-size:16px;font-weight:700;margin-bottom:4px;color:var(--emergency);">⚠️ Data & Account</h2>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Manage your account data</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-sm" onclick="alert('📥 Your data export will be emailed within 24 hours (GDPR compliant)')">📥 Export My Data</button>
+      <button class="btn btn-ghost btn-sm" onclick="alert('🗑️ All session data cleared from this device')">🗑️ Clear Local Data</button>
+      <button class="btn btn-sm" style="background:rgba(255,59,59,0.1);color:var(--emergency);border:1px solid rgba(255,59,59,0.2);" onclick="if(confirm('Delete account? This cannot be undone.'))alert('Account deletion requested. Data anonymized within 30 days.')">Delete Account</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;margin-top:8px;">
+    <button class="btn btn-primary" onclick="alert('✅ Settings saved!')">💾 Save All Settings</button>
+    <button class="btn btn-ghost" onclick="location.reload()">↺ Reset to Defaults</button>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/firebase-mock.js"></script><script src="js/theme.js"></script><script src="js/animations.js"></script><script src="js/navbar.js"></script><script src="js/components.js"></script>
+</body>
+</html>
